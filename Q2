@@ -1,0 +1,13 @@
+import pandas as pd
+
+# Read employee job history CSV file
+df = pd.read_csv("job_history.csv")
+
+# Count previous jobs for each employee
+job_count = df.groupby('employee_id').size()
+
+# Select employees with 2 or more jobs
+result = job_count[job_count >= 2]
+
+print("Employee IDs who have done 2 or more jobs:")
+print(result.index.tolist())
