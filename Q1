@@ -1,0 +1,10 @@
+import pandas as pd
+
+# Read employee CSV file
+df = pd.read_csv("employee.csv")
+
+# Select distinct department IDs
+distinct_dept = df['department_id'].dropna().unique()
+
+print("Distinct Department IDs:")
+print(distinct_dept)
